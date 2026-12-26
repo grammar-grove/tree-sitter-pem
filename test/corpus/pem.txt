@@ -2,12 +2,12 @@
 simple certificate
 ================================================================================
 
------BEGIN EC PRIVATE KEY-----
-MIGkAgEBBDB5Aias9e2t4oAPDe3ooTEAcWBuXGZwdE6jKhNDkl1nkVqc3d7GDCjZ
-ZpIJlCcqif2gBwYFK4EEACKhZANiAASh2H+X0rMwJ5lVQ4DTs5C34HKslkz/o1Ri
-gvRNjNLQ540QdgHUJp/vxn08KQBZyiTaXCghcBzXDZY9xDgvC5sUJWKGB31Ontk2
-Qbumz+SZu08d1Y3T3OVC2NGqxOzfHmg=
------END EC PRIVATE KEY-----
+-----BEGIN EXAMPLE PRIVATE KEY-----
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA=
+-----END EXAMPLE PRIVATE KEY-----
 
 --------------------------------------------------------------------------------
 
@@ -30,12 +30,12 @@ multiple data
 -----BEGIN EC PARAMETERS-----
 BgUrgQQAIg==
 -----END EC PARAMETERS-----
------BEGIN EC PRIVATE KEY-----
-MIGkAgEBBDB5Aias9e2t4oAPDe3ooTEAcWBuXGZwdE6jKhNDkl1nkVqc3d7GDCjZ
-ZpIJlCcqif2gBwYFK4EEACKhZANiAASh2H+X0rMwJ5lVQ4DTs5C34HKslkz/o1Ri
-gvRNjNLQ540QdgHUJp/vxn08KQBZyiTaXCghcBzXDZY9xDgvC5sUJWKGB31Ontk2
-Qbumz+SZu08d1Y3T3OVC2NGqxOzfHmg=
------END EC PRIVATE KEY-----
+-----BEGIN EXAMPLE PRIVATE KEY-----
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA=
+-----END EXAMPLE PRIVATE KEY-----
 
 --------------------------------------------------------------------------------
 
@@ -74,6 +74,48 @@ BgUrgQQAIg==
 
 (pem
   (comment)
+  (content
+    (header
+      (dashes)
+      (label)
+      (dashes))
+    (data)
+    (footer
+      (dashes)
+      (label)
+      (dashes))))
+
+================================================================================
+CRLF line endings
+================================================================================
+-----BEGIN CERTIFICATE-----
+AAAA
+-----END CERTIFICATE-----
+
+--------------------------------------------------------------------------------
+
+(pem
+  (content
+    (header
+      (dashes)
+      (label)
+      (dashes))
+    (data)
+    (footer
+      (dashes)
+      (label)
+      (dashes))))
+
+================================================================================
+whitespace around lines
+================================================================================
+  -----BEGIN CERTIFICATE----- 
+  AAAA 
+-----END CERTIFICATE----- 
+
+--------------------------------------------------------------------------------
+
+(pem
   (content
     (header
       (dashes)

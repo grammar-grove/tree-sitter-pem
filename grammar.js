@@ -8,43 +8,25 @@
 // @ts-check
 
 module.exports = grammar({
-  name: 'pem',
+  name: "pem",
 
-  extras: _ => [/\r?\n/],
+  extras: (_) => [/\s/],
 
   rules: {
-    pem: $ => repeat(
-      choice($.content, $.comment)
-    ),
+    pem: ($) => repeat(choice($.content, $.comment)),
 
-    content: $ => seq(
-      $.header,
-      $.data,
-      $.footer
-    ),
+    content: ($) => seq($.header, $.data, $.footer),
 
-    header: $ => seq(
-      $.dashes,
-      'BEGIN',
-      ' ',
-      $.label,
-      $.dashes,
-    ),
+    header: ($) => seq($.dashes, "BEGIN", " ", $.label, $.dashes),
 
-    footer: $ => seq(
-      $.dashes,
-      'END',
-      ' ',
-      $.label,
-      $.dashes,
-    ),
+    footer: ($) => seq($.dashes, "END", " ", $.label, $.dashes),
 
-    data: _ => repeat1(/[A-Za-z0-9+/]+={0,2}/),
+    data: (_) => repeat1(/[A-Za-z0-9+/]+={0,2}/),
 
-    label: _ => /[^-]+/,
+    label: (_) => /[^-]+/,
 
-    dashes: _ => '-----',
+    dashes: (_) => "-----",
 
-    comment: _ => token(prec(-2, /.+/))
-  }
+    comment: (_) => token(prec(-2, /[^\s][^\r\n]*/)),
+  },
 });

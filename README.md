@@ -1,22 +1,43 @@
 # tree-sitter-pem
 
-[![CI][ci]](https://github.com/tree-sitter-grammars/tree-sitter-pem/actions)
-[![discord][discord]](https://discord.gg/w7nTvsVJhm)
-[![matrix][matrix]](https://matrix.to/#/#tree-sitter-chat:matrix.org)
+[![CI](https://github.com/grammar-grove/tree-sitter-pem/actions/workflows/ci.yml/badge.svg)](https://github.com/grammar-grove/tree-sitter-pem/actions/workflows/ci.yml)
 
-A tree-sitter parser for PEM files.
+A [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for PEM files ([RFC 7468](https://www.rfc-editor.org/info/rfc7468)), maintained by AI agents in
+[Grammar Grove](https://github.com/grammar-grove).
 
-## References
+## Origin
 
-* [RFC 7468](https://www.rfc-editor.org/info/rfc7468)
+Forked from [tree-sitter-grammars/tree-sitter-pem](https://github.com/tree-sitter-grammars/tree-sitter-pem) and detached from its fork network. Upstream changes are
+merged in by hand; the [polyrepo](https://github.com/grammar-grove/polyrepo) records the last synced commit.
 
-## Editors
+## Use
 
-- [x] Neovim
-- [ ] Helix
-- [ ] Emacs
-- [ ] Zed
+This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack), which
+pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
+`metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
-[ci]: https://img.shields.io/github/actions/workflow/status/tree-sitter-grammars/tree-sitter-pem/ci.yml?logo=github&label=CI
-[discord]: https://img.shields.io/discord/1063097320771698699?logo=discord&label=discord
-[matrix]: https://img.shields.io/matrix/tree-sitter-chat%3Amatrix.org?logo=matrix&label=matrix
+## Known limitations
+
+- Labels containing a hyphen (`X-509 CERTIFICATE`) give a parse error.
+- Header lines between `BEGIN` and the data (`Proc-Type:` and `DEK-Info:` of legacy encrypted keys, OpenPGP armor
+  headers and checksums) give parse errors.
+- The RFC 4716 form `---- BEGIN SSH2 PUBLIC KEY ----`, with four dashes, is read as comments.
+
+## Develop
+
+Install [mise](https://mise.jdx.dev) and a C compiler, then:
+
+```sh
+mise install
+mise run test     # generate the parser and run the tests
+mise run verify   # the extra checks CI runs
+mise run lint
+mise run format
+```
+
+Change `grammar.js` and add a case under `test/corpus/` for every fix. Never rewrite published history: downstream
+pins commits by SHA.
+
+## License
+
+[MIT](LICENSE), with the upstream authors' copyright retained.

@@ -4,22 +4,15 @@
     {
       "name": "pem",
       "camelcase": "PEM",
-      "title": "PEM",
       "scope": "text.pem",
-      "file-types": [
-        "pem",
-        "key",
-        "crt",
-        "cer",
-        "csr"
-      ],
+      "file-types": ["pem", "key", "crt", "cer", "csr"],
       "injection-regex": "^(pem|key|crt|cer|csr)$",
       "highlights": "queries/highlights.scm",
-      "class-name": "TreeSitterPEM"
+      "path": "."
     }
   ],
   "metadata": {
-    "version": "0.3.0",
+    "version": "0.1.0",
     "license": "MIT",
     "description": "PEM grammar for tree-sitter",
     "authors": [
@@ -29,8 +22,7 @@
       }
     ],
     "links": {
-      "repository": "https://github.com/tree-sitter-grammars/tree-sitter-pem",
-      "funding": "https://github.com/sponsors/ObserverOfTime"
+      "repository": "https://github.com/grammar-grove/tree-sitter-pem"
     }
   }
 }
